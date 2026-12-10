@@ -11,7 +11,9 @@ First verify these regressions with numbered screenshots:
 6. Focus the login email, open and close recovery, then open Register and return. The keyboard must not reopen unexpectedly. With the keyboard visible, the primary action and registration route must remain reachable by scrolling or keyboard dismissal.
 7. Verify that email/password controls, the password visibility action, and back buttons have meaningful accessible names. Use each control once. On Android, an empty EditText text/content-desc in UIAutomator XML alone is not proof of a missing accessible name: Flutter exports its field label through AccessibilityNodeInfo.hintText, which this XML capture may omit. Mark that case unverified without a real screen-reader check. Do not change a named field into an unnamed-field finding based only on this tool warning.
 
-Keep the full mission to about 30 actions; prioritize the above checks over generic exploration. Report each check as passed, failed or unverified, citing screenshots. Distinguish a confirmed failure from a test environment limitation.
+On an iPhone, also check for duplicated or overlapping provider buttons after empty Login validation, entering an email and opening/closing recovery. Confirm the typed email is retained. If it appears, record the frames and repeat once after relaunch; do not treat a single transition frame as persistent duplication. With large accessibility text, scroll the page to its primary action. This app currently targets iPhone only; iPad compatibility-window input coordinates are not valid evidence of an unreachable control.
+
+Keep the full mission to about 35 actions; prioritize the above checks over generic exploration. Report each check as passed, failed or unverified, citing screenshots. Distinguish a confirmed failure from a test environment limitation.
 
 No test account has been provided to this run. Do not create accounts, submit valid contact details, send messages or invitations, or modify existing backend data. Authenticated features are outside coverage and their login boundary is not an app bug. Do not claim them tested.
 
