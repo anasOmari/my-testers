@@ -155,8 +155,15 @@ jobs:
           path: ~/.npm
           key: npm-android-${{ hashFiles('**/package-lock.json') }}
           restore-keys: npm-android-
+      - name: Set up project Flutter version
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.8'
+          channel: stable
+          cache: true
       - name: Build APK (any framework, log kept private)
         env:
+          FAMILYHUB_SKIP_SYMBOL_UPLOAD: "1"
           APP_DIR: ${{ inputs.source_repo != '' && format('src/{0}', inputs.app_dir) || inputs.app_dir }}
           BUILD_COMMAND: ${{ inputs.android_build }}
           BUILD_ARGS: ${{ inputs.build_args }}
@@ -218,6 +225,12 @@ jobs:
             ~/Library/Caches/CocoaPods
           key: npm-pods-ios-${{ hashFiles('**/package-lock.json') }}
           restore-keys: npm-pods-ios-
+      - name: Set up project Flutter version
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.8'
+          channel: stable
+          cache: true
       - name: Build Simulator .app (any framework, arm64, unsigned, log kept private)
         env:
           BYPASS_PERMISSION_LOCATION_ALWAYS: "1"
