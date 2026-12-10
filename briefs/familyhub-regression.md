@@ -9,7 +9,7 @@ First verify these regressions with numbered screenshots:
 4. On Login, submit empty inputs and then correct the email and password. Required errors must update while typing. Do the same on Register without submitting a valid account. Check that the terms and privacy links are reachable.
 5. Open password recovery, submit an empty and malformed email only. A clear inline validation message must appear, no success state should appear, and the form must remain available. Do not submit a valid email or send recovery mail.
 6. Focus the login email, open and close recovery, then open Register and return. The keyboard must not reopen unexpectedly. With the keyboard visible, the primary action and registration route must remain reachable by scrolling or keyboard dismissal.
-7. Verify that email/password controls, the password visibility action, and back buttons have meaningful accessible names. Use each control once.
+7. Verify that email/password controls, the password visibility action, and back buttons have meaningful accessible names. Use each control once. On Android, an empty EditText text/content-desc in UIAutomator XML alone is not proof of a missing accessible name: Flutter exports its field label through AccessibilityNodeInfo.hintText, which this XML capture may omit. Mark that case unverified without a real screen-reader check. Do not change a named field into an unnamed-field finding based only on this tool warning.
 
 Keep the full mission to about 30 actions; prioritize the above checks over generic exploration. Report each check as passed, failed or unverified, citing screenshots. Distinguish a confirmed failure from a test environment limitation.
 

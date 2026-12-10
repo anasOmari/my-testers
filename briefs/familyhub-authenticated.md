@@ -1,11 +1,11 @@
 # Authorized FamilyHub account test
 
-The user explicitly authorized this isolated test account and creation of test plans and tasks. Read `results/test-account.json` once for the email, password and unique data_prefix. These values are private: never put credentials in reports, screenshots with a revealed password, console output or files. Keep the password obscured. Use the normal app UI only; no direct backend calls, account registration, password reset, invites or messages to others.
+The user explicitly authorized creating this isolated test account using the provided credentials, and creation of test plans and tasks. Read `results/test-account.json` once for the email, password and unique data_prefix. These values are private: never put credentials in reports, screenshots with a revealed password, console output or files. Keep the password obscured. Use the normal app UI only. Account registration with these exact credentials is authorized; no direct backend calls, password resets, invites or messages to others.
 
 This run has one device to avoid concurrent session invalidation. Supported app languages are Arabic and English; English fallback for other device languages is acceptable.
 
 Mission (about 40 actions):
-1. Complete onboarding if shown. Log in using the provided test account. If login fails, capture its error without credentials, retry once and report the boundary. Do not reset the password or make another account.
+1. Complete onboarding if shown. Open Create account and register with the exact provided email and password, using a display name beginning data_prefix. This signup is explicitly authorized. If the email is already registered, try Login with the provided credentials once; if rejected, stop and report the fixture boundary without credentials. Never reset a password or substitute another email. If email verification is required, report that owner action and stop; do not bypass it.
 2. If there is a terms gate, inspect and accept it for this test account. Enter its isolated test family. If there is no family, create a new family named data_prefix. Never join an unrelated family or change memberships of existing users.
 3. Create a plan with a name beginning data_prefix, then add a task with the same prefix. Choose a simple task without proof, attachments or notifications where possible. Verify both appear and record their IDs or visible names (no credentials).
 4. Complete the task, inspect the completion state and the statistics/progress screen, then relaunch the app and confirm persistence.
