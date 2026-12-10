@@ -231,6 +231,8 @@ jobs:
           flutter-version: '3.47.8'
           channel: stable
           cache: true
+      - name: Install FlutterFire build tooling
+        run: dart pub global activate flutterfire_cli 1.4.0
       - name: Build Simulator .app (any framework, arm64, unsigned, log kept private)
         env:
           BYPASS_PERMISSION_LOCATION_ALWAYS: "1"
