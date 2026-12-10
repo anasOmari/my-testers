@@ -49,10 +49,10 @@ on:
         default: "anasOmari/family-plans-project"
       ref:
         description: Branch, tag or full SHA of the app repo (empty = default branch)
-        default: "7143b96697058f8a5373b972ee2d4e489d64f979"
+        default: "codex/mobile-agent-audit-fixes"
       brief:
         description: Agent brief file
-        default: briefs/familyhub.md
+        default: briefs/familyhub-regression.md
       bug_report:
         description: "Bug to reproduce instead of exploring: an issue (owner/repo#123 or its URL) or the steps as text. Agents follow it: read it first"
         default: ""
