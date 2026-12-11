@@ -13,8 +13,12 @@ def adb(*args):
     return p.stdout
 
 def tree():
-    adb("shell", "uiautomator", "dump", "/data/local/tmp/familyhub-smoke.xml")
-    return ET.fromstring(adb("shell", "cat", "/data/local/tmp/familyhub-smoke.xml"))
+    try:
+        adb("shell", "uiautomator", "dump", "/data/local/tmp/familyhub-smoke.xml")
+        raw=adb("exec-out", "cat", "/data/local/tmp/familyhub-smoke.xml")
+        return ET.fromstring(raw[raw.find(b"<"):])
+    except (RuntimeError, ET.ParseError):
+        return ET.Element("hierarchy")
 
 def label(n): return (n.get("content-desc") or n.get("text") or "").strip()
 def nodes(): return list(tree().iter("node"))
@@ -55,6 +59,7 @@ def check(name): checks.append(name)
 try:
     # Follow onboarding normally; no account creation or password reset.
     step="onboarding"
+    wait_for(r"^Next$|^Let's start$|^Login$",90)
     for _ in range(4):
         ns=nodes()
         nxt=next((n for n in ns if re.fullmatch(r"Next|Let's start",label(n),re.I)),None)
