@@ -62,11 +62,13 @@ try:
             results[provider]={"button":"NOT_REACHABLE","real_auth":"UNVERIFIED"};continue
         time.sleep(6);shot(provider.lower()+"-opened")
         labels=[x[0] for x in ui()]
-        cancel_visible=any(re.fullmatch(r"Cancel|Not Now|Done|Close",s,re.I) for s in labels)
+        cancel_visible=any(re.fullmatch(r"Cancel|Annuler|Not Now|Pas maintenant|Done|Terminé|Close|Fermer",s,re.I) for s in labels)
         results[provider]={"button":"TAPPED","cancel_control":"OBSERVED" if cancel_visible else "NOT_OBSERVED","real_auth":"UNVERIFIED_no_provider_account_or_owner_verification"}
+        if provider=="Apple" and any("Vous devez vous connecter" in x or "sign in" in x.lower() and "settings" in x.lower() for x in labels):
+            results[provider]["prerequisite"]="APPLE_ACCOUNT_IN_DEVICE_SETTINGS_REQUIRED"
         dismissed=False
         if cancel_visible:
-            dismissed=tap(r"^Cancel$|^Not Now$|^Done$|^Close$")
+            dismissed=tap(r"^(Cancel|Annuler|Not Now|Pas maintenant|Done|Terminé|Close|Fermer)$")
         if not any(re.fullmatch(r"Login",x[0],re.I) for x in ui()):
             # Returning to the app via relaunch is recovery, not successful cancellation.
             run("bash","scripts/ios/gesture.sh","relaunch")

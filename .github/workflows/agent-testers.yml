@@ -249,7 +249,24 @@ jobs:
           cache: true
       - name: Install FlutterFire build tooling
         run: dart pub global activate flutterfire_cli 1.4.0
+      - name: Reuse an encrypted Simulator build from this repository
+        if: inputs.ios_build == 'reuse-encrypted'
+        uses: actions/download-artifact@v4
+        with:
+          name: app-ios
+          run-id: ${{ inputs.ios_app_path }}
+          github-token: ${{ github.token }}
+          path: reused-ios
+      - name: Restore the reused private Simulator archive
+        if: inputs.ios_build == 'reuse-encrypted'
+        env:
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+          REUSED_RUN: ${{ inputs.ios_app_path }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -in reused-ios/app-ios.tgz.enc -out app-ios.tgz -pass env:ARTIFACT_PASSPHRASE
+          echo "Reused encrypted Simulator artifact from run $REUSED_RUN" >> "$GITHUB_STEP_SUMMARY"
       - name: Build Simulator .app (any framework, arm64, unsigned, log kept private)
+        if: inputs.ios_build != 'reuse-encrypted'
         env:
           BYPASS_PERMISSION_LOCATION_ALWAYS: "1"
           FAMILYHUB_SKIP_SYMBOL_UPLOAD: "1"
