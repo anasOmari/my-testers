@@ -1,0 +1,3 @@
+# Provider boundary only — no identities supplied
+
+The user authorized testing Apple/Google sign-in. No dedicated provider accounts are configured. Open the real sign-in UI, record and cancel when the provider offers cancellation, otherwise return safely to the app. Do not enter or configure Apple/Google identities, change device accounts, bypass MFA/CAPTCHA, or create fake OAuth tokens. Real authentication, profile creation and data persistence for these providers remain UNVERIFIED. Normal app relaunch is recovery rather than proof of provider cancellation. The runner uses deterministic UI actions without a model key.

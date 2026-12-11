@@ -1,0 +1,3 @@
+# Authorized fresh email registration and persistence check
+
+The user authorized creating a dedicated test account and test data. The private fixture comes only from results/test-account.json and EMAIL_SIGNUP_TEST_* repository secrets. Register this new isolated account with a QA-prefixed display name; accept FamilyHub terms for this test account, create its own QA family, plan and task, and verify persistence and logout/re-login. Never disclose credentials, change password, delete an account, send invites/messages or modify data outside this new test family. The deterministic runner executes the narrow steps and reports actual coverage; real Google/Apple login is not claimed without a dedicated provider fixture and owner verification.

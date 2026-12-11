@@ -114,8 +114,15 @@ jobs:
           KEY=$(sha256sum results_public.pem | cut -d' ' -f1)
           [ "$KEY" != "$TEMPLATE_KEY" ] || [ "$GITHUB_REPOSITORY" = pierridotite/mobile-agent-testers ] || { echo "::error::results_public.pem is still the template's key: run ./setup.sh, which creates your key and commits it"; exit 1; }
       - name: Check private FamilyHub account setup
-        if: inputs.brief == 'briefs/familyhub-authenticated.md'
+        if: inputs.brief == 'briefs/familyhub-authenticated.md' || startsWith(inputs.brief, 'briefs/familyhub-login-')
         env:
+          EMAIL_SIGNUP_TEST_EMAIL: ${{ secrets.EMAIL_SIGNUP_TEST_EMAIL }}
+          EMAIL_SIGNUP_TEST_PASSWORD: ${{ secrets.EMAIL_SIGNUP_TEST_PASSWORD }}
+          AUTH_BRIEF: ${{ inputs.brief }}
+          GOOGLE_TEST_EMAIL: ${{ secrets.GOOGLE_TEST_EMAIL }}
+          GOOGLE_TEST_PASSWORD: ${{ secrets.GOOGLE_TEST_PASSWORD }}
+          APPLE_TEST_EMAIL: ${{ secrets.APPLE_TEST_EMAIL }}
+          APPLE_TEST_PASSWORD: ${{ secrets.APPLE_TEST_PASSWORD }}
           TEST_ACCOUNT_EMAIL: ${{ secrets.TEST_ACCOUNT_EMAIL }}
           TEST_ACCOUNT_PASSWORD: ${{ secrets.TEST_ACCOUNT_PASSWORD }}
           ANDROID_PERSONAS: ${{ inputs.android_personas }}
@@ -312,8 +319,15 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
 
       - name: Prepare private FamilyHub account
-        if: inputs.brief == 'briefs/familyhub-authenticated.md'
+        if: inputs.brief == 'briefs/familyhub-authenticated.md' || startsWith(inputs.brief, 'briefs/familyhub-login-')
         env:
+          EMAIL_SIGNUP_TEST_EMAIL: ${{ secrets.EMAIL_SIGNUP_TEST_EMAIL }}
+          EMAIL_SIGNUP_TEST_PASSWORD: ${{ secrets.EMAIL_SIGNUP_TEST_PASSWORD }}
+          AUTH_BRIEF: ${{ inputs.brief }}
+          GOOGLE_TEST_EMAIL: ${{ secrets.GOOGLE_TEST_EMAIL }}
+          GOOGLE_TEST_PASSWORD: ${{ secrets.GOOGLE_TEST_PASSWORD }}
+          APPLE_TEST_EMAIL: ${{ secrets.APPLE_TEST_EMAIL }}
+          APPLE_TEST_PASSWORD: ${{ secrets.APPLE_TEST_PASSWORD }}
           TEST_ACCOUNT_EMAIL: ${{ secrets.TEST_ACCOUNT_EMAIL }}
           TEST_ACCOUNT_PASSWORD: ${{ secrets.TEST_ACCOUNT_PASSWORD }}
         run: python3 scripts/familyhub_test_account.py
@@ -483,8 +497,15 @@ jobs:
           xcrun simctl shutdown "$UDID" && xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b >/dev/null
 
       - name: Prepare private FamilyHub account
-        if: inputs.brief == 'briefs/familyhub-authenticated.md'
+        if: inputs.brief == 'briefs/familyhub-authenticated.md' || startsWith(inputs.brief, 'briefs/familyhub-login-')
         env:
+          EMAIL_SIGNUP_TEST_EMAIL: ${{ secrets.EMAIL_SIGNUP_TEST_EMAIL }}
+          EMAIL_SIGNUP_TEST_PASSWORD: ${{ secrets.EMAIL_SIGNUP_TEST_PASSWORD }}
+          AUTH_BRIEF: ${{ inputs.brief }}
+          GOOGLE_TEST_EMAIL: ${{ secrets.GOOGLE_TEST_EMAIL }}
+          GOOGLE_TEST_PASSWORD: ${{ secrets.GOOGLE_TEST_PASSWORD }}
+          APPLE_TEST_EMAIL: ${{ secrets.APPLE_TEST_EMAIL }}
+          APPLE_TEST_PASSWORD: ${{ secrets.APPLE_TEST_PASSWORD }}
           TEST_ACCOUNT_EMAIL: ${{ secrets.TEST_ACCOUNT_EMAIL }}
           TEST_ACCOUNT_PASSWORD: ${{ secrets.TEST_ACCOUNT_PASSWORD }}
         run: python3 scripts/familyhub_test_account.py

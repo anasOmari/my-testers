@@ -5,7 +5,7 @@
 # goes to results/ (encrypted later), never to the public log.
 set -uo pipefail
 adb wait-for-device
-if [ "${BRIEF:-}" = briefs/familyhub-authenticated.md ]; then
+if [ "${BRIEF:-}" = briefs/familyhub-authenticated.md ] || [[ "${BRIEF:-}" == briefs/familyhub-login-*.md ]]; then
   export ECR_REDACT_TYPED_INPUT=true
   trap 'python3 scripts/android/familyhub_diagnostic_codes.py' EXIT
 fi
@@ -67,6 +67,10 @@ fi
 adb emu geo fix "${GEO#*,}" "${GEO%,*}" >/dev/null 2>&1   # longitude first
 adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 adb logcat -c; sleep 5
+if [ "${MODEL:-}" = familyhub-auth-smoke ]; then
+  python3 scripts/android/familyhub_auth_smoke.py
+  exit $?
+fi
 if [ "${FAMILYHUB_SMOKE:-false}" = true ]; then
   python3 scripts/android/familyhub_ui_smoke.py
   exit $?

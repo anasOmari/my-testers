@@ -4,6 +4,10 @@
 set -uo pipefail
 : "${UDID:?}"
 mkdir -p "results/$PERSONA"
+if [ "${BRIEF:-}" = briefs/familyhub-authenticated.md ] || [[ "${BRIEF:-}" == briefs/familyhub-login-*.md ]]; then
+  export ECR_REDACT_TYPED_INPUT=true
+  trap 'printf %s "" | xcrun simctl pbcopy "$UDID" >/dev/null 2>&1 || true' EXIT
+fi
 for h in $BLOCK_HOSTS; do
   if curl -s -m 6 -o /dev/null "https://$h/"; then echo "$h reachable: aborting"; exit 1; fi
 done
@@ -36,6 +40,10 @@ case "$APP_ID" in ""|*[!A-Za-z0-9._-]*) echo "::error::invalid bundle id from th
 xcrun simctl launch "$UDID" "$APP_ID"; sleep 8
 # First capture stores the screen width in points for gesture.sh
 python3 scripts/ios/screen.py "$RUNNER_TEMP/warmup" 00 >/dev/null 2>&1 || true
+if [ "${MODEL:-}" = familyhub-provider-smoke ]; then
+  python3 scripts/ios/familyhub_provider_smoke.py
+  exit $?
+fi
 # Optional screen recording, kept in results/ (encrypted like the rest)
 REC=""
 if [ "${RECORD_VIDEO:-false}" = true ]; then

@@ -17,4 +17,7 @@ paste = subprocess.run(["xcrun", "simctl", "pbcopy", UDID], input=t, text=True, 
 r = axe("key-combo", "--modifiers", "227", "--key", "25") if paste.returncode == 0 else paste  # Cmd+V
 if r.returncode:  # fallback: key by key, US layout, no accents
     r = axe("type", unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode())
-print("failed: " + (r.stderr or r.stdout)[-300:] if r.returncode else "typed: check it on the next screenshot")
+if r.returncode:
+    print("failed: private input was not entered" if os.environ.get("ECR_REDACT_TYPED_INPUT") == "true" else "failed: " + (r.stderr or r.stdout)[-300:])
+else:
+    print("typed: check it on the next screenshot")

@@ -34,3 +34,8 @@ if [ -n "${LLM_BASE_URL:-}" ]; then
   llm_host=${LLM_BASE_URL#*://}; llm_host=${llm_host%%/*}
   echo "Model $MODEL through ${llm_host##*@}"
 fi
+
+# An explicitly configured API key must not inherit an exhausted subscription.
+if [ -z "${LLM_BASE_URL:-}" ] && [ -n "${ANTHROPIC_API_KEY:-}" ]; then
+  unset CLAUDE_CODE_OAUTH_TOKEN
+fi
