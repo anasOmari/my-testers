@@ -57,7 +57,7 @@ on:
         description: "Bug to reproduce instead of exploring: an issue (owner/repo#123 or its URL) or the steps as text. Agents follow it: read it first"
         default: ""
       model:
-        description: "Model: sonnet, opus, haiku (cheapest) or a full Claude id. With llm_base_url, the provider's model name"
+        description: "Model: sonnet, opus, haiku or a full Claude id; familyhub-smoke = narrow authorized Android UI check without an LLM. With llm_base_url, the provider's model name"
         default: sonnet
       llm_base_url:
         description: "Optional: any Anthropic-compatible API instead of Claude (OpenRouter, DeepSeek, Kimi, GLM...), key in the LLM_API_KEY secret. Quality depends on how well the model reads screenshots and reasons: docs/cheaper-models.md"
@@ -71,10 +71,6 @@ on:
         default: false
       replay_path:
         description: "Experimental, Android: after each agent, replay its path on the same phone with no model (docs/replay.md)"
-        type: boolean
-        default: false
-      familyhub_smoke:
-        description: "Narrow authorized FamilyHub UI check without an LLM (use the authenticated brief and malik only)"
         type: boolean
         default: false
       map:
@@ -364,7 +360,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
           ANTHROPIC_API_KEY: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.ANTHROPIC_API_KEY || '' }}
-          FAMILYHUB_SMOKE: ${{ inputs.familyhub_smoke }}
+          FAMILYHUB_SMOKE: ${{ inputs.model == 'familyhub-smoke' }}
           PERSONA: ${{ matrix.persona }}
           DEVICE: ${{ matrix.device }}
           FONT_SCALE: ${{ matrix.font_scale }}
