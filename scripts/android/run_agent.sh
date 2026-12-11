@@ -5,6 +5,9 @@
 # goes to results/ (encrypted later), never to the public log.
 set -uo pipefail
 adb wait-for-device
+if [ "${BRIEF:-}" = briefs/familyhub-authenticated.md ]; then
+  trap 'python3 scripts/android/familyhub_diagnostic_codes.py' EXIT
+fi
 mkdir -p "results/$PERSONA"
 # 1. Blocked hosts must not resolve to a real IP from inside the emulator
 for h in $BLOCK_HOSTS; do
