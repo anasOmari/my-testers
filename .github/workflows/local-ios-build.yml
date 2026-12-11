@@ -1,0 +1,47 @@
+name: Deliver owned Simulator build for local testing
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Existing run in this repository containing the encrypted app-ios artifact
+        required: true
+        default: '48747432821'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Validate source identifier
+        env: { SOURCE_RUN: '${{ inputs.source_run }}' }
+        run: python3 -c 'import os,re; assert re.fullmatch(r"[0-9]+", os.environ["SOURCE_RUN"])'
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-ios
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+          path: incoming
+      - name: Rewrap only the owned Simulator build for its existing local private key
+        env:
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+          SOURCE_RUN: ${{ inputs.source_run }}
+        run: |
+          mkdir -p results/local-ios
+          openssl enc -d -aes-256-cbc -pbkdf2 -in incoming/app-ios.tgz.enc -out results/local-ios/app-ios.tgz -pass env:ARTIFACT_PASSPHRASE
+          python3 - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path('results/local-ios/app-ios.tgz')
+          Path('results/local-ios/provenance.json').write_text(json.dumps({'source_run':os.environ['SOURCE_RUN'],'source_repository':os.environ['GITHUB_REPOSITORY'],'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'purpose':'manual account sign-in on an isolated local Simulator; no account credentials included'}))
+          PY
+          bash scripts/encrypt_results.sh local-ios
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-local-ios
+          path: results.enc/
+          retention-days: 1
+          if-no-files-found: error
