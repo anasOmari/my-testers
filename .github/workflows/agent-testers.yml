@@ -73,6 +73,10 @@ on:
         description: "Experimental, Android: after each agent, replay its path on the same phone with no model (docs/replay.md)"
         type: boolean
         default: false
+      familyhub_smoke:
+        description: "Narrow authorized FamilyHub UI check without an LLM (use the authenticated brief and malik only)"
+        type: boolean
+        default: false
       map:
         description: "Experimental, Android: map every screen. robot = no model, free; robot+agent = an agent only for the forms the robot could not pass; robot+haiku = the same, Haiku first and your model only if Haiku opens nothing new; changes = no model, what changed since traces/<app>/map.json, and the kept traces of replay_traces replayed once (docs/dashboard.md). Use one persona: its phone settings are kept"
         type: choice
@@ -360,6 +364,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
           ANTHROPIC_API_KEY: ${{ (inputs.replay_traces == '' || inputs.repair != '') && secrets.ANTHROPIC_API_KEY || '' }}
+          FAMILYHUB_SMOKE: ${{ inputs.familyhub_smoke }}
           PERSONA: ${{ matrix.persona }}
           DEVICE: ${{ matrix.device }}
           FONT_SCALE: ${{ matrix.font_scale }}
