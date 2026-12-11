@@ -22,7 +22,8 @@ def type_text(text, env=None):
     if log:  # one note for the whole typing, instead of one per key (see scripts/android/shim/adb)
         try:
             with open(log, "a", encoding="utf-8") as f:
-                f.write("0\ttype\t" + " ".join(lines) + "\n")
+                logged = "[PRIVATE_TEST_INPUT]" if os.environ.get("ECR_REDACT_TYPED_INPUT") == "true" else " ".join(lines)
+                f.write("0\ttype\t" + logged + "\n")
         except OSError:
             pass
     run_env = dict(os.environ if env is None else env, ECR_SHIM_QUIET="1")

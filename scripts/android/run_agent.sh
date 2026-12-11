@@ -6,6 +6,7 @@
 set -uo pipefail
 adb wait-for-device
 if [ "${BRIEF:-}" = briefs/familyhub-authenticated.md ]; then
+  export ECR_REDACT_TYPED_INPUT=true
   trap 'python3 scripts/android/familyhub_diagnostic_codes.py' EXIT
 fi
 mkdir -p "results/$PERSONA"
